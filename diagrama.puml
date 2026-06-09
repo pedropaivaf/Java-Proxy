@@ -1,0 +1,38 @@
+@startuml DiagramaDeClasses
+
+skinparam classBackgroundColor White
+skinparam classBorderColor Black
+skinparam arrowColor Black
+skinparam linetype ortho
+hide fields
+hide circle
+
+interface Documento {
+    + ler() : String
+    + editar(conteudo : String) : boolean
+}
+
+class DocumentoReal {
+    + DocumentoReal(titulo, conteudo)
+    + ler() : String
+    + editar(conteudo : String) : boolean
+}
+
+class DocumentoProxy {
+    + DocumentoProxy(real, usuario)
+    + ler() : String
+    + editar(conteudo : String) : boolean
+}
+
+class Usuario {
+    + Usuario(nome, perfil)
+    + getNome() : String
+    + getPerfil() : Perfil
+}
+
+Documento <|.. DocumentoReal
+Documento <|.. DocumentoProxy
+DocumentoProxy --> "1" DocumentoReal : delega
+DocumentoProxy --> "1" Usuario : verifica
+
+@enduml
