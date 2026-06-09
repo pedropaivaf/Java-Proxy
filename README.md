@@ -10,14 +10,6 @@ Documentos corporativos podem ser lidos por qualquer usuário, mas só podem ser
 
 **Proxy** — `DocumentoProxy` implementa a mesma interface `Documento` que `DocumentoReal`. Na leitura, delega diretamente. Na edição, verifica o perfil do `Usuario` antes de permitir: ADMIN passa, LEITOR é bloqueado (retorna `false`). O cliente sempre trabalha com a interface `Documento`, sem saber se está falando com o proxy ou com o real.
 
-## Como rodar
-
-```bash
-cd Java-Proxy
-mvn test
-```
-
-7 testes passando.
 
 ## Diagrama de classes
 
